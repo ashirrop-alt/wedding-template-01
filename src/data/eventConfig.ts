@@ -69,7 +69,7 @@ const COUPLE = {
   groom: 'Ahmed Raza',
   bride: 'Fatima Khan',
 };
-const BUSINESS_NAME = 'Noor Invites';
+const BUSINESS_NAME = 'Maryam Invites';
 
 const firstName = (full: string) => full.trim().split(/\s+/)[0];
 const initial = (full: string) => full.trim().charAt(0).toUpperCase();
@@ -86,7 +86,7 @@ export const eventConfig: EventConfig = {
   // Auto-built from the names above (A & F). Write a literal string to override.
   coupleMonogram: `${initial(COUPLE.groom)} & ${initial(COUPLE.bride)}`,
   // Your brand letter — stays the same for every client.
-  brandMonogram: 'N',
+  brandMonogram: 'M',
   // Must match one ceremonies[].id below.
   primaryCeremonyId: 'nikah',
   eventType: {
@@ -169,7 +169,7 @@ export const eventConfig: EventConfig = {
     'The Raza Family',
     'The Khan Family',
   ],
-  whatsappNumber: '923001234567',
+  whatsappNumber: '923172428057',
   bismillah: {
     arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     translation: {
@@ -216,7 +216,7 @@ export const eventConfig: EventConfig = {
     ur: 'ڈیجیٹل دعوت نامے، دلکشی سے بنائے',
     roman_ur: 'Digital dawat name, dilkashi se banaye',
   },
-  businessContact: '923001234567',
+  businessContact: '923172428057',
   calendarTitle: `${GROOM_FIRST} & ${BRIDE_FIRST} Wedding`,
   calendarDescription: `Join us to celebrate the wedding of ${COUPLE.groom} & ${COUPLE.bride}`,
 };
