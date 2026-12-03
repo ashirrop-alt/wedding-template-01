@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useLanguage, t } from '@/context/LanguageContext';
-import { eventConfig, type Ceremony } from '@/data/eventConfig';
+import { eventConfig, EVENT_TIMEZONE, type Ceremony } from '@/data/eventConfig';
 import { Sparkles, GoldDivider, FloralCorner, SectionHeading } from '@/components/Decorations';
 import { MapPin, Clock, Navigation } from 'lucide-react';
 
@@ -68,7 +68,7 @@ function CeremonyCard({ ceremony, index }: { ceremony: Ceremony; index: number }
   const { lang } = useLanguage();
   const accent = accentMap[ceremony.accentColor];
   const date = new Date(ceremony.date);
-  const dateStr = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const dateStr = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: EVENT_TIMEZONE });
 
   return (
     <motion.div

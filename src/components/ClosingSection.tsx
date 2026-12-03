@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage, t } from '@/context/LanguageContext';
 import { eventConfig } from '@/data/eventConfig';
-import { FloatingPetals, Sparkles, FloralCorner, GoldDivider } from '@/components/Decorations';
+import { Sparkles, FloralCorner, GoldDivider } from '@/components/Decorations';
 import { MessageCircle } from 'lucide-react';
 
 // ============================================================
@@ -17,7 +17,6 @@ export function ClosingSection() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-maroon-900 via-maroon-950 to-maroon-950 px-6 py-20">
-      <FloatingPetals count={12} />
       <Sparkles count={14} />
 
       <FloralCorner className="absolute top-4 left-4" size={120} color="#931d41" accent="#d18a1e" />
@@ -93,7 +92,7 @@ export function ClosingSection() {
           {lang === 'ur'
             ? 'ہمارے ساتھ اس خوشی کے لمحے میں شامل ہونے کے لیے آپ کا شکریہ۔ آپ کی دعائیں ہماری زندگی کا سرمایہ ہیں۔'
             : lang === 'roman_ur'
-            ? 'Hamare saath is khushi ke lamhe mein shamil hone ke liye aap ka shukriya. Aap ki duayein hamari zindagi ka sarMaya hain.'
+            ? 'Hamare saath is khushi ke lamhe mein shamil hone ke liye aap ka shukriya. Aap ki duayein hamari zindagi ka sarmaya hain.'
             : 'Thank you for being part of this joyous moment with us. Your prayers are the greatest gift we could ask for.'}
         </motion.p>
 
@@ -116,7 +115,7 @@ export function ClosingSection() {
               <svg viewBox="0 0 48 48" className="w-full h-full">
                 <circle cx="24" cy="24" r="22" stroke="#d18a1e" strokeWidth="0.5" fill="none" opacity="0.5" />
                 <text x="24" y="30" textAnchor="middle" className="font-serif" fill="#f4dd9c" fontSize="16" fontWeight="700">
-                  N
+                  {eventConfig.brandMonogram}
                 </text>
               </svg>
             </div>
@@ -155,7 +154,7 @@ export function ClosingSection() {
           transition={{ delay: 1 }}
           className="text-cream-300/30 text-[10px] mt-8 tracking-widest"
         >
-          {eventConfig.businessName} · {lang === 'ur' ? 'جميع حقوق محفوظہ ہیں' : '© 2026'}
+          {eventConfig.businessName} · {lang === 'ur' ? 'جمیع حقوق محفوظہ ہیں' : '© 2026'}
         </motion.p>
       </div>
     </section>

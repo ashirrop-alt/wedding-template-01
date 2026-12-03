@@ -15,7 +15,7 @@ export interface LocalizedText {
 export interface Ceremony {
   id: string;
   name: LocalizedText;
-  date: string; // ISO date string
+  date: string; // ISO date WITH offset, e.g. 2026-12-20T16:00:00+05:00
   time: LocalizedText;
   venueName: LocalizedText;
   venueAddress: LocalizedText;
@@ -31,7 +31,9 @@ export interface EventConfig {
     groom: string;
     bride: string;
   };
-  hostNames: LocalizedText;
+  coupleMonogram: string; // text inside the wax seal on the date card, e.g. 'A & F'
+  brandMonogram: string; // top-left badge + closing card, e.g. 'N'
+  primaryCeremonyId: string; // ceremony id used by date card, countdown & calendar
   eventType: LocalizedText;
   ceremonies: Ceremony[];
   hostFamilyNames: string[];
@@ -55,28 +57,38 @@ export interface EventConfig {
   businessName: string;
   businessTagline: LocalizedText;
   businessContact: string;
-  themeColors: {
-    primary: string;
-    secondary: string;
-    accent: string;
-    background: string;
-  };
   calendarTitle: string;
   calendarDescription: string;
 }
 
+// ------------------------------------------------------------
+// CLIENT DATA — type the couple's names ONCE, here.
+// Messages, calendar text and the monogram are built from them.
+// ------------------------------------------------------------
+const COUPLE = {
+  groom: 'Ahmed Raza',
+  bride: 'Fatima Khan',
+};
+const BUSINESS_NAME = 'Noor Invites';
+
+const firstName = (full: string) => full.trim().split(/\s+/)[0];
+const initial = (full: string) => full.trim().charAt(0).toUpperCase();
+const GROOM_FIRST = firstName(COUPLE.groom);
+const BRIDE_FIRST = firstName(COUPLE.bride);
+
+/** Timezone the ceremonies happen in (used when showing dates). */
+export const EVENT_TIMEZONE = 'Asia/Karachi';
+
 export const eventConfig: EventConfig = {
   defaultLanguage: 'en',
   showCompliments: true,
-  coupleNames: {
-    groom: 'Ahmed Raza',
-    bride: 'Fatima Khan',
-  },
-  hostNames: {
-    en: 'Mr. & Mrs. Raza\n& Mr. & Mrs. Khan',
-    ur: 'محترم رضا صاحب و محترمہ رضا بیگم\nاور محترم خان صاحب و محترمہ خان بیگم',
-    roman_ur: 'Mr. & Mrs. Raza\naur Mr. & Mrs. Khan',
-  },
+  coupleNames: COUPLE,
+  // Auto-built from the names above (A & F). Write a literal string to override.
+  coupleMonogram: `${initial(COUPLE.groom)} & ${initial(COUPLE.bride)}`,
+  // Your brand letter — stays the same for every client.
+  brandMonogram: 'N',
+  // Must match one ceremonies[].id below.
+  primaryCeremonyId: 'nikah',
   eventType: {
     en: 'Wedding Invitation',
     ur: 'شادی کی دعوت',
@@ -86,7 +98,7 @@ export const eventConfig: EventConfig = {
     {
       id: 'mehndi',
       name: { en: 'Mehndi', ur: 'مہندی', roman_ur: 'Mehndi' },
-      date: '2026-12-18T19:00:00',
+      date: '2026-12-18T19:00:00+05:00', // PKT
       time: {
         en: '7:00 PM onwards',
         ur: 'رات 7 بجے سے',
@@ -109,7 +121,7 @@ export const eventConfig: EventConfig = {
     {
       id: 'nikah',
       name: { en: 'Nikah', ur: 'نکاح', roman_ur: 'Nikah' },
-      date: '2026-12-20T16:00:00',
+      date: '2026-12-20T16:00:00+05:00', // PKT
       time: {
         en: '4:00 PM',
         ur: 'دوپہر 4 بجے',
@@ -132,7 +144,7 @@ export const eventConfig: EventConfig = {
     {
       id: 'valima',
       name: { en: 'Valima', ur: 'ولیمہ', roman_ur: 'Valima' },
-      date: '2026-12-22T20:00:00',
+      date: '2026-12-22T20:00:00+05:00', // PKT
       time: {
         en: '8:00 PM',
         ur: 'رات 8 بجے',
@@ -189,28 +201,33 @@ export const eventConfig: EventConfig = {
     roman_ur: 'Aap ki maujoodgi ka izzaz chahte hain jab hum do rohon, do khandanon, aur do dilon ke ek hone ka jashn manate hain. Aap ki duayein hamare liye sab kuch hain.',
   },
   rsvpMessage: {
-    en: 'Assalamualaikum! I would love to confirm my presence at Ahmed & Fatima\'s wedding. Please share the details. JazakAllah!',
-    ur: 'السلام علیکم! میں احمد اور فاطمہ کی شادی میں اپنی موجودگی کی تصدیق کرنا چاہتا ہوں۔ براہ کرم تفصیلات بتائیں۔ جزاک اللہ!',
-    roman_ur: 'Assalamualaikum! Main Ahmed aur Fatima ki shadi mein apni maujoodgi ki tasdeeq karna chahta hoon. Bara-e-meharbani tafseelat batayein. JazakAllah!',
+    en: `Assalamualaikum! I would love to confirm my presence at ${GROOM_FIRST} & ${BRIDE_FIRST}'s wedding. Please share the details. JazakAllah!`,
+    ur: `السلام علیکم! میں ${GROOM_FIRST} اور ${BRIDE_FIRST} کی شادی میں اپنی موجودگی کی تصدیق کرنا چاہتا ہوں۔ براہ کرم تفصیلات بتائیں۔ جزاک اللہ!`,
+    roman_ur: `Assalamualaikum! Main ${GROOM_FIRST} aur ${BRIDE_FIRST} ki shadi mein apni maujoodgi ki tasdeeq karna chahta hoon. Bara-e-meharbani tafseelat batayein. JazakAllah!`,
   },
   businessInquiryMessage: {
-    en: 'Hi! I loved the digital invitation you made for Ahmed & Fatima. I would like one for my event. Can you share details?',
-    ur: 'ہیلو! مجھے احمد اور فاطمہ کے لیے بنایا گیا ڈیجیٹل دعوت نامہ بہت پسند آیا۔ میں اپنے تقریب کے لیے ایک چاہتا ہوں۔ کیا آپ تفصیلات بتا سکتے ہیں؟',
-    roman_ur: 'Hello! Mujhe Ahmed aur Fatima ke liye banaya gaya digital dawat nama bohat pasand aaya. Main apne taqreeb ke liye ek chahta hoon. Kya aap tafseelat bata sakte hain?',
+    en: `Hi! I saw a digital invitation made by ${BUSINESS_NAME} and I would like one for my event. Can you share details?`,
+    ur: `ہیلو! میں نے ${BUSINESS_NAME} کا بنایا ہوا ڈیجیٹل دعوت نامہ دیکھا اور مجھے اپنی تقریب کے لیے ایک چاہیے۔ کیا آپ تفصیلات بتا سکتے ہیں؟`,
+    roman_ur: `Hello! Maine ${BUSINESS_NAME} ka banaya hua digital dawat nama dekha aur mujhe apni taqreeb ke liye ek chahiye. Kya aap tafseelat bata sakte hain?`,
   },
-  businessName: 'Noor Invites',
+  businessName: BUSINESS_NAME,
   businessTagline: {
     en: 'Digital invitations crafted with elegance',
     ur: 'ڈیجیٹل دعوت نامے، دلکشی سے بنائے',
     roman_ur: 'Digital dawat name, dilkashi se banaye',
   },
   businessContact: '923001234567',
-  themeColors: {
-    primary: '#931d41',
-    secondary: '#d18a1e',
-    accent: '#db5474',
-    background: '#2e0614',
-  },
-  calendarTitle: 'Ahmed & Fatima Wedding',
-  calendarDescription: 'Join us to celebrate the wedding of Ahmed Raza & Fatima Khan',
+  calendarTitle: `${GROOM_FIRST} & ${BRIDE_FIRST} Wedding`,
+  calendarDescription: `Join us to celebrate the wedding of ${COUPLE.groom} & ${COUPLE.bride}`,
 };
+
+/** The ceremony shown on the date card, countdown and calendar button. */
+export function getPrimaryCeremony(): Ceremony {
+  const found = eventConfig.ceremonies.find((c) => c.id === eventConfig.primaryCeremonyId);
+  if (!found && import.meta.env.DEV) {
+    console.warn(
+      `[eventConfig] primaryCeremonyId "${eventConfig.primaryCeremonyId}" does not match any ceremony id. Falling back to the first ceremony.`
+    );
+  }
+  return found ?? eventConfig.ceremonies[0];
+}

@@ -1,16 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
-import { eventConfig } from '@/data/eventConfig';
+import { getPrimaryCeremony } from '@/data/eventConfig';
 import { Sparkles, GoldDivider } from '@/components/Decorations';
 
 // ============================================================
 // Countdown Timer — styled to match the rich theme, with
 // animated number transitions. Counts down to the Nikah date.
 // ============================================================
-function getTimeLeft(target: Date) {
-  const now = new Date();
-  const diff = Math.max(0, target.getTime() - now.getTime());
+function getTimeLeft(targetMs: number) {
+  const diff = Math.max(0, targetMs - Date.now());
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
@@ -21,15 +20,17 @@ function getTimeLeft(target: Date) {
 
 export function CountdownTimer() {
   const { lang } = useLanguage();
-  const nikah = eventConfig.ceremonies.find((c) => c.id === 'nikah') || eventConfig.ceremonies[0];
-  const target = new Date(nikah.date);
+  const primary = getPrimaryCeremony();
+  // A plain number is a stable dependency (a new Date object every render is not).
+  const targetMs = new Date(primary.date).getTime();
 
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft(target));
+  const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(targetMs));
 
   useEffect(() => {
-    const interval = setInterval(() => setTimeLeft(getTimeLeft(target)), 1000);
+    setTimeLeft(getTimeLeft(targetMs));
+    const interval = setInterval(() => setTimeLeft(getTimeLeft(targetMs)), 1000);
     return () => clearInterval(interval);
-  }, [target]);
+  }, [targetMs]);
 
   const labels = {
     days: { en: 'Days', ur: 'دن', roman_ur: 'Din' },

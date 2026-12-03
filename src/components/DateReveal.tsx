@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage, t } from '@/context/LanguageContext';
-import { eventConfig } from '@/data/eventConfig';
+import { eventConfig, getPrimaryCeremony, EVENT_TIMEZONE } from '@/data/eventConfig';
 import { Sparkles, GoldDivider, FloralCorner } from '@/components/Decorations';
 
 // ============================================================
@@ -11,18 +11,24 @@ import { Sparkles, GoldDivider, FloralCorner } from '@/components/Decorations';
 export function DateReveal() {
   const { lang } = useLanguage();
   const [opened, setOpened] = useState(false);
-  const nikah = eventConfig.ceremonies.find((c) => c.id === 'nikah') || eventConfig.ceremonies[0];
-  const date = new Date(nikah.date);
+  const primary = getPrimaryCeremony();
+  const date = new Date(primary.date);
 
+  // Always format in the event's timezone so guests abroad see the right day.
+  const tz = EVENT_TIMEZONE;
   const dateStr = date.toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: tz,
   });
 
-  const urduDate = `${date.getDate()} ${['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'][date.getMonth()]} ${date.getFullYear()}`;
-  const romanDate = `${date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  const part = (opts: Intl.DateTimeFormatOptions) =>
+    Number(date.toLocaleDateString('en-US', { ...opts, timeZone: tz }));
+  const URDU_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+  const urduDate = `${part({ day: 'numeric' })} ${URDU_MONTHS[part({ month: 'numeric' }) - 1]} ${part({ year: 'numeric' })}`;
+  const romanDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz });
 
   const displayDate = lang === 'ur' ? urduDate : lang === 'roman_ur' ? romanDate : dateStr;
 
@@ -80,13 +86,13 @@ export function DateReveal() {
                         <svg width="80" height="80" viewBox="0 0 80 80">
                           <circle cx="40" cy="40" r="36" fill="#931d41" stroke="#d18a1e" strokeWidth="1" />
                           <circle cx="40" cy="40" r="30" fill="none" stroke="#f4dd9c" strokeWidth="0.5" opacity="0.5" />
-                          <text x="40" y="47" textAnchor="middle" className="font-serif" fill="#f4dd9c" fontSize="20" fontWeight="700">
-                            A&F
+                          <text x="40" y="47" textAnchor="middle" className="font-serif" fill="#f4dd9c" fontSize="18" fontWeight="700">
+                            {eventConfig.coupleMonogram}
                           </text>
                         </svg>
                       </motion.div>
                       <p className={`text-cream-300/50 text-xs mt-4 tracking-widest uppercase ${lang === 'ur' ? 'font-urdu' : ''}`}>
-                        {lang === 'ur' ? 'کھولیں' : 'Open'}
+                        {lang === 'ur' ? 'کھولیں' : lang === 'roman_ur' ? 'Kholein' : 'Open'}
                       </p>
                     </div>
                   </div>
@@ -125,7 +131,7 @@ export function DateReveal() {
                         transition={{ delay: 0.6, duration: 0.5 }}
                         className={`text-gold-300 text-sm tracking-widest uppercase mt-4 mb-2 ${lang === 'ur' ? 'font-urdu' : ''}`}
                       >
-                        {lang === 'ur' ? 'تاریخ' : 'The Date'}
+                        {lang === 'ur' ? 'تاریخ' : lang === 'roman_ur' ? 'Tareekh' : 'The Date'}
                       </motion.p>
 
                       <motion.div
@@ -152,7 +158,7 @@ export function DateReveal() {
                         transition={{ delay: 1.2, duration: 0.5 }}
                         className={`text-cream-200/70 text-sm mt-4 ${lang === 'ur' ? 'font-urdu' : ''}`}
                       >
-                        {t(nikah.time, lang)}
+                        {t(primary.time, lang)}
                       </motion.p>
                       <motion.p
                         initial={{ opacity: 0 }}
@@ -160,7 +166,7 @@ export function DateReveal() {
                         transition={{ delay: 1.4, duration: 0.5 }}
                         className={`text-blush-300/60 text-xs mt-1 ${lang === 'ur' ? 'font-urdu' : ''}`}
                       >
-                        {t(nikah.venueName, lang)}
+                        {t(primary.venueName, lang)}
                       </motion.p>
                     </div>
                   </div>
@@ -177,7 +183,7 @@ export function DateReveal() {
             transition={{ delay: 1.5 }}
             className={`text-cream-300/40 text-xs mt-6 ${lang === 'ur' ? 'font-urdu' : ''}`}
           >
-            {lang === 'ur' ? 'دوبارہ بند کرنے کے لیے ٹیپ کریں' : 'Tap to close again'}
+            {lang === 'ur' ? 'دوبارہ بند کرنے کے لیے ٹیپ کریں' : lang === 'roman_ur' ? 'Dobara band karne ke liye tap karein' : 'Tap to close again'}
           </motion.p>
         )}
       </div>

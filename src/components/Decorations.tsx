@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 // Floating petals background — lightweight CSS-animated petals
 // that drift upward across the screen. Pure CSS, no JS per-frame.
 // ============================================================
-export function FloatingPetals({ count = 14 }: { count?: number }) {
+export function FloatingPetals({ count = 14, className = 'z-0' }: { count?: number; className?: string }) {
   const petals = useMemo(() => {
     return Array.from({ length: count }).map((_, i) => {
       const left = Math.random() * 100;
@@ -18,7 +18,7 @@ export function FloatingPetals({ count = 14 }: { count?: number }) {
   }, [count]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div className={`pointer-events-none fixed inset-0 overflow-hidden ${className}`}>
       {petals.map((p) => (
         <div
           key={p.id}

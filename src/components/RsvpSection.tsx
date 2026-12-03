@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useLanguage, t } from '@/context/LanguageContext';
-import { eventConfig } from '@/data/eventConfig';
+import { eventConfig, getPrimaryCeremony } from '@/data/eventConfig';
 import { Sparkles, GoldDivider, FloralCorner } from '@/components/Decorations';
 import { MessageCircle, Heart, CalendarPlus } from 'lucide-react';
 
@@ -108,12 +108,12 @@ export function RsvpSection() {
 // ============================================================
 export function AddToCalendar() {
   const { lang } = useLanguage();
-  const nikah = eventConfig.ceremonies.find((c) => c.id === 'nikah') || eventConfig.ceremonies[0];
-  const start = new Date(nikah.date);
+  const primary = getPrimaryCeremony();
+  const start = new Date(primary.date);
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000); // 3 hour event
 
   const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventConfig.calendarTitle)}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(eventConfig.calendarDescription)}&location=${encodeURIComponent(t(nikah.venueName, 'en'))}`;
+  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventConfig.calendarTitle)}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(eventConfig.calendarDescription)}&location=${encodeURIComponent(t(primary.venueName, 'en'))}`;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-blush-950 via-maroon-950 to-maroon-900 px-6 py-12">

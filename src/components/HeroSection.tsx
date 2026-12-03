@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion';
 import { useLanguage, t } from '@/context/LanguageContext';
 import { eventConfig } from '@/data/eventConfig';
-import { FloatingPetals, Sparkles, FloralCorner, GoldDivider } from '@/components/Decorations';
+import { Sparkles, FloralCorner, GoldDivider } from '@/components/Decorations';
 
 export function HeroSection() {
   const { lang } = useLanguage();
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-maroon-950 via-maroon-900 to-maroon-950 px-6 py-20">
-      <FloatingPetals count={10} />
       <Sparkles count={10} />
 
       <FloralCorner className="absolute top-4 left-4" size={100} color="#931d41" accent="#d18a1e" />

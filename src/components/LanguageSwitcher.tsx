@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
+import { eventConfig } from '@/data/eventConfig';
 import { useState, useEffect } from 'react';
 
 // ============================================================
@@ -75,7 +76,7 @@ export function Monogram() {
           <circle cx="18" cy="18" r="16" stroke="#d18a1e" strokeWidth="0.5" opacity="0.4" fill="none" />
           <circle cx="18" cy="18" r="14" stroke="#f4dd9c" strokeWidth="0.3" opacity="0.3" fill="none" />
           <text x="18" y="23" textAnchor="middle" className="font-serif" fill="#f4dd9c" fontSize="12" fontWeight="700" opacity="0.7">
-            N
+            {eventConfig.brandMonogram}
           </text>
         </svg>
       </motion.div>
